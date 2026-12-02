@@ -27,7 +27,7 @@ forge*changelog.txt
 # IDE / MDK leftovers
 .vscode
 CREDITS.txt
-LICENSE.txt
+
 README.txt
 changelog.txt
 src/generated/resources/.cache
