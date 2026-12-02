@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "enderioalloys:config",
+      "option": "compacting_recipes"
+    }
+  ],
+  "group": "enderioalloys:ingots",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "forge:nuggets/melodic_alloy"
+    }
+  },
+  "result": {
+    "item": "enderioalloys:item_alloy_ingot_melodic_alloy"
+  }
+}

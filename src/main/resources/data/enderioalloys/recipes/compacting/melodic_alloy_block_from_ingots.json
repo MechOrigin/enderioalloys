@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "enderioalloys:config",
+      "option": "compacting_recipes"
+    }
+  ],
+  "group": "enderioalloys:storage_blocks",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "forge:ingots/melodic_alloy"
+    }
+  },
+  "result": {
+    "item": "enderioalloys:block_alloy_melodic_alloy"
+  }
+}

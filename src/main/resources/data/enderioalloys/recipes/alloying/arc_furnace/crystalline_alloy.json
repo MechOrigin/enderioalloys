@@ -1,0 +1,31 @@
+{
+  "type": "immersiveengineering:arc_furnace",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    },
+    {
+      "type": "enderioalloys:config",
+      "option": "immersive_engineering_recipes"
+    }
+  ],
+  "input": {
+    "tag": "forge:ingots/gold"
+  },
+  "additives": [
+    {
+      "tag": "forge:gems/emerald"
+    },
+    {
+      "tag": "forge:gems/diamond"
+    }
+  ],
+  "results": [
+    {
+      "item": "enderioalloys:item_alloy_ingot_crystalline_alloy"
+    }
+  ],
+  "time": 100,
+  "energy": 51200
+}

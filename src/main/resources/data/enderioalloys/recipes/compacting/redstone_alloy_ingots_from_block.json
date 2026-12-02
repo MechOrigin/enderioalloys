@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "enderioalloys:config",
+      "option": "compacting_recipes"
+    }
+  ],
+  "group": "enderioalloys:ingots",
+  "ingredients": [
+    {
+      "tag": "forge:storage_blocks/redstone_alloy"
+    }
+  ],
+  "result": {
+    "item": "enderioalloys:item_alloy_ingot_redstone_alloy",
+    "count": 9
+  }
+}

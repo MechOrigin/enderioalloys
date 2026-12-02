@@ -1,89 +1,92 @@
 package com.secretasain.enderioalloys.config;
 
 import java.io.IOException;
-import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import org.slf4j.Logger;
+
+import com.mojang.logging.LogUtils;
+import com.secretasain.enderioalloys.EnderIOAlloys;
 
 import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.common.ForgeConfigSpec.ConfigValue;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.config.ModConfigEvent.Loading;
-import net.minecraftforge.fml.event.config.ModConfigEvent.Reloading;
 import net.minecraftforge.fml.loading.FMLPaths;
 
-public class ConfOptions {
+/**
+ * Common config, saved to config/enderioalloys/config.toml.
+ *
+ * Every option controls a group of recipes. Recipes are data, so changes apply
+ * after a restart or a /reload.
+ */
+public final class ConfOptions {
 
     public static final ForgeConfigSpec COMMON_CONFIG;
-    private static final ForgeConfigSpec.Builder COMMON_BUILDER = new ForgeConfigSpec.Builder();
 
-    public static Path configPath;
-    private static final Logger LOGGER = LogManager.getLogger();
+    public static final ForgeConfigSpec.BooleanValue COMPACTING_RECIPES;
+    public static final ForgeConfigSpec.BooleanValue GEAR_RECIPES;
+    public static final ForgeConfigSpec.BooleanValue ALLOY_CRAFTING_RECIPES;
+    public static final ForgeConfigSpec.BooleanValue IMMERSIVE_ENGINEERING_RECIPES;
+
+    private static final Logger LOGGER = LogUtils.getLogger();
 
     static {
-        init(COMMON_BUILDER);
-        COMMON_CONFIG = COMMON_BUILDER.build();
-    }
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
 
-    public static ForgeConfigSpec.ConfigValue<String> spawnDimension;
-    public static ConfigValue<Double> setX;
-    public static ConfigValue<Double> setY;
-    public static ConfigValue<Double> setZ;
+        builder.comment(
+                "EnderIO Alloys recipe settings.",
+                "This mod is made for modpack makers, so recipes that create alloys from raw",
+                "materials are OFF by default. Turn them on here, or add your own with KubeJS,",
+                "CraftTweaker or a datapack. Changes apply after a restart or /reload.")
+                .push("recipes");
 
-    public static void init(ForgeConfigSpec.Builder builder) {
-             /*   
-        builder.comment("Configuration settings");
+        COMPACTING_RECIPES = builder
+                .comment("Crafting recipes to convert between nuggets, ingots and storage blocks",
+                        "(9 nuggets <-> 1 ingot, 9 ingots <-> 1 block).")
+                .define("compactingRecipes", true);
 
-        .comment("Change initial spawn settings. Settings such as spawnDimension has to be modid:dimension. (javd:void, minecraft:overworld)")
-        .push("initial-spawn-settings");
-        spawnDimension = builder
-        .comment("The dimension the islands will be generated in.")
-        .worldRestart()
-        .define("spawn.dimension", "javd:void", String.class::isInstance);
-        setX = builder
-        .comment("The decimal value in which you will spawn on X-axis. [default: 1.5]")
-        .worldRestart()
-        .define("setX", 1.5D);
-        setY = builder
-        .comment("The decimal value in which you will spawn on Y-axis. [default: 69.0]")
-        .worldRestart()
-        .define("setY", 69.0D);
-        setZ = builder
-        .comment("The decimal value in which you will spawn on Z-axis. [default: 1.5]")
-        .worldRestart()
-        .define("setZ", 1.5D);
+        GEAR_RECIPES = builder
+                .comment("Crafting recipes for the six gears (wood, stone, infinity, energized, vibrant, dark).",
+                        "The bimetal gears need alloy ingots, so they only matter once you have alloys.")
+                .define("gearRecipes", true);
+
+        ALLOY_CRAFTING_RECIPES = builder
+                .comment("Shapeless crafting-table recipes that MAKE alloy ingots from vanilla materials",
+                        "(e.g. iron + redstone = conductive iron). Handy for packs without an alloy machine.")
+                .define("alloyCraftingRecipes", false);
+
+        IMMERSIVE_ENGINEERING_RECIPES = builder
+                .comment("Arc Furnace recipes that make the alloys. Only loads when Immersive Engineering is installed.")
+                .define("immersiveEngineeringRecipes", false);
 
         builder.pop();
-                */
+        COMMON_CONFIG = builder.build();
     }
+
+    private ConfOptions() {}
 
     public static void setup() {
-        configPath = Paths.get(FMLPaths.CONFIGDIR.get().toAbsolutePath().toString(), "enderioalloys");
+        Path dir = FMLPaths.CONFIGDIR.get().resolve(EnderIOAlloys.MODID);
         try {
-            Files.createDirectory(configPath);
-        } catch (FileAlreadyExistsException e) {
-            LOGGER.info("Config directory " + "enderioalloys" + " already exists. Skip creating.");
+            Files.createDirectories(dir);
         } catch (IOException e) {
-            LOGGER.error("Failed to create " + "enderioalloys" + " config directory", e);
+            LOGGER.error("Failed to create config directory {}", dir, e);
         }
-
-        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, COMMON_CONFIG, "enderioalloys" + "/config.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, COMMON_CONFIG,
+                EnderIOAlloys.MODID + "/config.toml");
     }
 
-    @SubscribeEvent
-    public static void onLoad(final Loading configEvent) {
-    LOGGER.info("Loaded enderIOAlloys config file {}", configEvent);
+    /** Looks up a boolean option by the name used in recipe JSON conditions. */
+    public static boolean isEnabled(String option) {
+        switch (option) {
+            case "compacting_recipes": return COMPACTING_RECIPES.get();
+            case "gear_recipes": return GEAR_RECIPES.get();
+            case "alloy_crafting_recipes": return ALLOY_CRAFTING_RECIPES.get();
+            case "immersive_engineering_recipes": return IMMERSIVE_ENGINEERING_RECIPES.get();
+            default:
+                LOGGER.warn("Unknown EnderIO Alloys config option in recipe condition: {}", option);
+                return false;
+        }
     }
-
-    @SubscribeEvent
-    public static void onFileChange(final Reloading configEvent) {
-    LOGGER.error("enderIOAlloys config just got changed on the file system!", configEvent);
-    }
-
 }

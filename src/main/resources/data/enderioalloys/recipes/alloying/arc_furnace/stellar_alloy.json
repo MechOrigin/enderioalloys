@@ -1,0 +1,31 @@
+{
+  "type": "immersiveengineering:arc_furnace",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    },
+    {
+      "type": "enderioalloys:config",
+      "option": "immersive_engineering_recipes"
+    }
+  ],
+  "input": {
+    "tag": "forge:ingots/melodic_alloy"
+  },
+  "additives": [
+    {
+      "tag": "forge:nether_stars"
+    },
+    {
+      "tag": "forge:end_stones"
+    }
+  ],
+  "results": [
+    {
+      "item": "enderioalloys:item_alloy_ingot_stellar_alloy"
+    }
+  ],
+  "time": 100,
+  "energy": 51200
+}

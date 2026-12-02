@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "enderioalloys:config",
+      "option": "alloy_crafting_recipes"
+    }
+  ],
+  "group": "enderioalloys:alloying",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/iron"
+    },
+    {
+      "tag": "minecraft:coals"
+    },
+    {
+      "tag": "forge:obsidian"
+    }
+  ],
+  "result": {
+    "item": "enderioalloys:item_alloy_ingot_dark_steel"
+  }
+}

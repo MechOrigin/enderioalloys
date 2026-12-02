@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "enderioalloys:config",
+      "option": "compacting_recipes"
+    }
+  ],
+  "group": "enderioalloys:ingots",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "tag": "forge:nuggets/soularium"
+    }
+  },
+  "result": {
+    "item": "enderioalloys:item_alloy_ingot_soularium"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "immersiveengineering:arc_furnace",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    },
+    {
+      "type": "enderioalloys:config",
+      "option": "immersive_engineering_recipes"
+    }
+  ],
+  "input": {
+    "tag": "forge:ingots/end_steel"
+  },
+  "additives": [
+    {
+      "item": "minecraft:popped_chorus_fruit"
+    }
+  ],
+  "results": [
+    {
+      "item": "enderioalloys:item_alloy_ingot_melodic_alloy"
+    }
+  ],
+  "time": 100,
+  "energy": 51200
+}

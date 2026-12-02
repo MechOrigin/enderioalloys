@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:gears/wood",
+    "#forge:gears/stone",
+    "#forge:gears/infinity_bimetal",
+    "#forge:gears/energized_bimetal",
+    "#forge:gears/vibrant_bimetal",
+    "#forge:gears/dark_bimetal"
+  ]
+}

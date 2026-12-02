@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ingots/conductive_iron",
+    "#forge:ingots/construction_alloy",
+    "#forge:ingots/crude_steel",
+    "#forge:ingots/crystalline_alloy",
+    "#forge:ingots/crystalline_pink_slime",
+    "#forge:ingots/dark_steel",
+    "#forge:ingots/electrical_steel",
+    "#forge:ingots/end_steel",
+    "#forge:ingots/energetic_alloy",
+    "#forge:ingots/energetic_silver",
+    "#forge:ingots/melodic_alloy",
+    "#forge:ingots/pulsating_iron",
+    "#forge:ingots/redstone_alloy",
+    "#forge:ingots/soularium",
+    "#forge:ingots/stellar_alloy",
+    "#forge:ingots/vibrant_alloy",
+    "#forge:ingots/vivid_alloy"
+  ]
+}

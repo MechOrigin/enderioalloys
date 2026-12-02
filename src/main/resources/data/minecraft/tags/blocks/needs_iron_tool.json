@@ -1,21 +1,22 @@
 {
-    "replace": false,
-    "values": [
-        "block_alloy_conductive_iron",
-        "block_alloy_crude_steel",
-        "block_alloy_crystalline_alloy",
-        "block_alloy_crystalline_pink_slime",
-        "block_alloy_dark_steel",
-        "block_alloy_electrical_steel",
-        "block_alloy_end_steel",
-        "block_alloy_energetic_alloy",
-        "block_alloy_energetic_silver",
-        "block_alloy_melodic_alloy",
-        "block_alloy_pulsating_iron",
-        "block_alloy_redstone_alloy",
-        "block_alloy_soularium",
-        "block_alloy_stellar_alloy",
-        "block_alloy_vibrant_alloy",
-        "block_alloy_vivid_alloy"
-    ]
-  }
+  "replace": false,
+  "values": [
+    "enderioalloys:block_alloy_conductive_iron",
+    "enderioalloys:block_alloy_construction_alloy",
+    "enderioalloys:block_alloy_crude_steel",
+    "enderioalloys:block_alloy_crystalline_alloy",
+    "enderioalloys:block_alloy_crystalline_pink_slime",
+    "enderioalloys:block_alloy_dark_steel",
+    "enderioalloys:block_alloy_electrical_steel",
+    "enderioalloys:block_alloy_end_steel",
+    "enderioalloys:block_alloy_energetic_alloy",
+    "enderioalloys:block_alloy_energetic_silver",
+    "enderioalloys:block_alloy_melodic_alloy",
+    "enderioalloys:block_alloy_pulsating_iron",
+    "enderioalloys:block_alloy_redstone_alloy",
+    "enderioalloys:block_alloy_soularium",
+    "enderioalloys:block_alloy_stellar_alloy",
+    "enderioalloys:block_alloy_vibrant_alloy",
+    "enderioalloys:block_alloy_vivid_alloy"
+  ]
+}

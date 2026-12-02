@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:storage_blocks/conductive_iron",
+    "#forge:storage_blocks/construction_alloy",
+    "#forge:storage_blocks/crude_steel",
+    "#forge:storage_blocks/crystalline_alloy",
+    "#forge:storage_blocks/crystalline_pink_slime",
+    "#forge:storage_blocks/dark_steel",
+    "#forge:storage_blocks/electrical_steel",
+    "#forge:storage_blocks/end_steel",
+    "#forge:storage_blocks/energetic_alloy",
+    "#forge:storage_blocks/energetic_silver",
+    "#forge:storage_blocks/melodic_alloy",
+    "#forge:storage_blocks/pulsating_iron",
+    "#forge:storage_blocks/redstone_alloy",
+    "#forge:storage_blocks/soularium",
+    "#forge:storage_blocks/stellar_alloy",
+    "#forge:storage_blocks/vibrant_alloy",
+    "#forge:storage_blocks/vivid_alloy"
+  ]
+}
