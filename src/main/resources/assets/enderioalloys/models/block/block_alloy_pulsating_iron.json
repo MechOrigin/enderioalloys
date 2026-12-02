@@ -1,0 +1,6 @@
+{
+	"parent": "block/cube_all",
+	"textures": {
+		"all": "enderioalloys:block/block_alloy_pulsating_iron"
+	}
+}
