@@ -22,7 +22,7 @@ public final class Blocks {
                 BlockBehaviour.Properties.copy(net.minecraft.world.level.block.Blocks.IRON_BLOCK)
                         .strength(1.0F, 22.0F)
                         .requiresCorrectToolForDrops()));
-        Items.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(Items.TAB)));
+        Items.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }
 

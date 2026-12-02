@@ -33,12 +33,6 @@ public final class ConfigCondition implements ICondition {
         return ConfOptions.isEnabled(option);
     }
 
-    @Override
-    @SuppressWarnings("removal")
-    public boolean test() {
-        return ConfOptions.isEnabled(option);
-    }
-
     public static final class Serializer implements IConditionSerializer<ConfigCondition> {
         public static final Serializer INSTANCE = new Serializer();
 

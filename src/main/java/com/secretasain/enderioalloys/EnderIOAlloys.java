@@ -5,12 +5,12 @@ import com.secretasain.enderioalloys.init.Blocks;
 import com.secretasain.enderioalloys.init.Items;
 import com.secretasain.enderioalloys.recipe.ConfigCondition;
 
-import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.common.crafting.CraftingHelper;
-import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegisterEvent;
 
 @Mod(EnderIOAlloys.MODID)
 public class EnderIOAlloys {
@@ -26,11 +26,14 @@ public class EnderIOAlloys {
         Blocks.addBlocks();
         Blocks.BLOCKS.register(modEventBus);
         Items.ITEMS.register(modEventBus);
+        Items.TABS.register(modEventBus);
 
-        modEventBus.addGenericListener(RecipeSerializer.class, this::registerRecipeConditions);
+        modEventBus.addListener(this::registerRecipeConditions);
     }
 
-    private void registerRecipeConditions(final RegistryEvent.Register<RecipeSerializer<?>> event) {
-        CraftingHelper.register(ConfigCondition.Serializer.INSTANCE);
+    private void registerRecipeConditions(final RegisterEvent event) {
+        if (event.getRegistryKey().equals(ForgeRegistries.Keys.RECIPE_SERIALIZERS)) {
+            CraftingHelper.register(ConfigCondition.Serializer.INSTANCE);
+        }
     }
 }
