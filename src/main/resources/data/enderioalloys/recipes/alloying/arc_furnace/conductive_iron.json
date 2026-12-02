@@ -1,0 +1,28 @@
+{
+  "type": "immersiveengineering:arc_furnace",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    },
+    {
+      "type": "enderioalloys:config",
+      "option": "immersive_engineering_recipes"
+    }
+  ],
+  "input": {
+    "tag": "forge:ingots/iron"
+  },
+  "additives": [
+    {
+      "tag": "forge:dusts/redstone"
+    }
+  ],
+  "results": [
+    {
+      "item": "enderioalloys:item_alloy_ingot_conductive_iron"
+    }
+  ],
+  "time": 100,
+  "energy": 51200
+}

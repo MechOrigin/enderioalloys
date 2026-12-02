@@ -1,28 +1,29 @@
 modLoader="javafml"
-loaderVersion="[32,)" 
+loaderVersion="[36,)"
 license="MIT"
+issueTrackerURL="https://github.com/MechOrigin/enderioalloys/issues"
 
 [[mods]]
 modId="enderioalloys"
-version="1.16.5-1.0.2"
+version="${file.jarVersion}"
 displayName="EnderIO Alloys"
-updateJSONURL=""
-displayURL=""
+displayURL="https://github.com/MechOrigin/enderioalloys"
 authors="SecretAsain"
 description='''
-EnderIO Alloys only
+EnderIO's alloys, gears and crafting materials as standalone items for modpack makers.
+Alloy-making recipes are off by default; see config/enderioalloys/config.toml.
 '''
 
 [[dependencies.enderioalloys]]
     modId="forge"
     mandatory=true
-    versionRange="[32,)"
+    versionRange="[36,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.enderioalloys]]
     modId="minecraft"
     mandatory=true
-    versionRange="[1.16,)"
+    versionRange="[1.16.5,1.17)"
     ordering="NONE"
     side="BOTH"

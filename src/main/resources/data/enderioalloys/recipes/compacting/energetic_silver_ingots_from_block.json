@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "enderioalloys:config",
+      "option": "compacting_recipes"
+    }
+  ],
+  "group": "enderioalloys:ingots",
+  "ingredients": [
+    {
+      "tag": "forge:storage_blocks/energetic_silver"
+    }
+  ],
+  "result": {
+    "item": "enderioalloys:item_alloy_ingot_energetic_silver",
+    "count": 9
+  }
+}

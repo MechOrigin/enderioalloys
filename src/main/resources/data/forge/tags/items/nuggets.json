@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:nuggets/conductive_iron",
+    "#forge:nuggets/construction_alloy",
+    "#forge:nuggets/crude_steel",
+    "#forge:nuggets/crystalline_alloy",
+    "#forge:nuggets/crystalline_pink_slime",
+    "#forge:nuggets/dark_steel",
+    "#forge:nuggets/electrical_steel",
+    "#forge:nuggets/end_steel",
+    "#forge:nuggets/energetic_alloy",
+    "#forge:nuggets/energetic_silver",
+    "#forge:nuggets/melodic_alloy",
+    "#forge:nuggets/pulsating_iron",
+    "#forge:nuggets/redstone_alloy",
+    "#forge:nuggets/soularium",
+    "#forge:nuggets/stellar_alloy",
+    "#forge:nuggets/vibrant_alloy",
+    "#forge:nuggets/vivid_alloy"
+  ]
+}

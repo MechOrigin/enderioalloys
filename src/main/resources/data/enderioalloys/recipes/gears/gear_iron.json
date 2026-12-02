@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "enderioalloys:config",
+      "option": "gear_recipes"
+    }
+  ],
+  "group": "enderioalloys:gears",
+  "pattern": [
+    " I ",
+    "IGI",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "G": {
+      "item": "enderioalloys:item_material_gear_stone"
+    }
+  },
+  "result": {
+    "item": "enderioalloys:item_material_gear_iron"
+  }
+}

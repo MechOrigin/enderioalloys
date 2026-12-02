@@ -1,0 +1,38 @@
+{
+  "type": "immersiveengineering:arc_furnace",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    },
+    {
+      "type": "enderioalloys:config",
+      "option": "immersive_engineering_recipes"
+    },
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "forge:tag_empty",
+        "tag": "forge:ingots/silver"
+      }
+    }
+  ],
+  "input": {
+    "tag": "forge:ingots/silver"
+  },
+  "additives": [
+    {
+      "tag": "forge:dusts/redstone"
+    },
+    {
+      "tag": "forge:dusts/glowstone"
+    }
+  ],
+  "results": [
+    {
+      "item": "enderioalloys:item_alloy_ingot_energetic_silver"
+    }
+  ],
+  "time": 100,
+  "energy": 51200
+}

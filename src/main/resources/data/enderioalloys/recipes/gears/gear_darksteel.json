@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "enderioalloys:config",
+      "option": "gear_recipes"
+    }
+  ],
+  "group": "enderioalloys:gears",
+  "pattern": [
+    " I ",
+    "IGI",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/dark_steel"
+    },
+    "G": {
+      "item": "enderioalloys:item_material_gear_iron"
+    }
+  },
+  "result": {
+    "item": "enderioalloys:item_material_gear_darksteel"
+  }
+}
