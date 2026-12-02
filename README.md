@@ -10,6 +10,7 @@ Each Minecraft version lives on its own branch:
 
 | Branch | Minecraft | Forge | Java |
 | --- | --- | --- | --- |
+| `1.20.1` | 1.20.1 | 47.2.0+ | 17 |
 | `1.18.2` | 1.18.2 | 40.2.0+ | 17 |
 | `1.16.5` | 1.16.5 | 36.1.1+ | 8 |
 
